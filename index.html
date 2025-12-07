@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Chaîne d'information des produits - STI2D</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #fff);
+      color: #13334c;
+      line-height: 1.6;
+      font-size: 18px;          /* grande taille de texte */
+    }
+
+    header {
+      background: linear-gradient(135deg, #1976d2, #00bcd4);
+      color: #fff;
+      padding: 20px 20px 30px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 5px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 25px auto 80px;
+      padding: 0 15px;
+    }
+
+    /* Barre de navigation */
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    nav button {
+      border: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #ffffffdd;
+      color: #0d47a1;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+    }
+
+    nav button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+      background: #e3f2fd;
+    }
+
+    /* Cartes de section */
+
+    section {
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      border-left: 8px solid #1976d2;
+    }
+
+    .card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #0d47a1;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin: 10px 0 6px;
+      color: #1565c0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .tag-theme { background:#ffecb3; color:#f57c00; }
+    .tag-signal { background:#c8e6c9; color:#2e7d32; }
+    .tag-info   { background:#ffcdd2; color:#c62828; }
+
+    ul {
+      margin-left: 22px;
+      margin-top: 6px;
+    }
+
+    li { margin-bottom: 4px; }
+
+    .example {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-left: 4px solid #ff9800;
+      background: #fff3e0;
+      border-radius: 10px;
+      font-size: 0.97rem;
+    }
+
+    .highlight {
+      background: #e3f2fd;
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    code {
+      font-family: "Consolas", "Fira Code", monospace;
+      background: #eceff1;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 6px 8px;
+      border: 1px solid #cfd8dc;
+      text-align: center;
+    }
+
+    th {
+      background: #bbdefb;
+      color: #0d47a1;
+    }
+
+    /* Accordéons */
+
+    .accordion {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #bbdefb;
+    }
+
+    .accordion-header {
+      background: #e3f2fd;
+      padding: 8px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .accordion-header span {
+      font-size: 1rem;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out;
+      background: #ffffff;
+      padding: 0 12px;
+    }
+
+    .accordion-content-inner {
+      padding: 8px 0 10px;
+    }
+
+    .accordion.open .accordion-content {
+      padding-top: 0;
+      max-height: 400px; /* suffisant pour nos textes */
+    }
+
+    .accordion.open .accordion-header {
+      background: #bbdefb;
+    }
+
+    /* Quiz interactif */
+
+    .quiz-card {
+      border-left-color:#8e24aa;
+    }
+
+    .quiz-question {
+      margin-top: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #cfd8dc;
+    }
+
+    .quiz-question:last-child {
+      border-bottom: none;
+    }
+
+    .quiz-options button {
+      display: inline-block;
+      margin: 4px 4px 0 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #b0bec5;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .quiz-options button:hover {
+      background:#e0f7fa;
+      transform: translateY(-1px);
+    }
+
+    .quiz-feedback {
+      margin-top: 4px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .good { color:#2e7d32; }
+    .bad  { color:#c62828; }
+
+    .quiz-score {
+      margin-top: 10px;
+      font-weight: 700;
+      color:#4a148c;
+    }
+
+    .btn-primary {
+      display:inline-block;
+      margin-top: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border:none;
+      background:#1976d2;
+      color:#fff;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 2px 7px rgba(0,0,0,0.25);
+    }
+
+    .btn-primary:hover {
+      background:#0d47a1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px 10px 25px;
+      font-size: 0.9rem;
+      color: #37474f;
+    }
+
+    footer .signature {
+      margin-top: 5px;
+      font-weight: 700;
+      color:#0d47a1;
+    }
+
+    @media (max-width: 700px) {
+      header h1 { font-size: 1.9rem; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Chaîne d'information des produits</h1>
+  <p>Thème 3 – Première STI2D – Document éducatif interactif</p>
+
+  <nav>
+    <button onclick="scrollToId('acquerir')">1. Fonction Acquérir</button>
+    <button onclick="scrollToId('capteurs')">2. Capteurs</button>
+    <button onclick="scrollToId('acquisition')">3. Chaîne d'acquisition</button>
+    <button onclick="scrollToId('traiter')">4. Fonction Traiter</button>
+    <button onclick="scrollToId('communiquer')">5. Communiquer / Restituer</button>
+    <button onclick="scrollToId('encodage')">6. Encodage</button>
+    <button onclick="scrollToId('quiz')">Quiz final</button>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- 1. Fonction Acquérir -->
+  <section id="acquerir">
+    <div class="card">
+      <span class="tag tag-theme">Fonction 1</span>
+      <h2>Fonction Acquérir 🔍</h2>
+      <p>
+        La fonction <strong>acquérir</strong> sert à détecter ou mesurer une
+        <strong>grandeur physique</strong> dans l'environnement pour la transformer en
+        <span class="highlight">signal d'information</span>.
+      </p>
+
+      <h3>Composants utilisés</h3>
+      <ul>
+        <li><strong>Interfaces Homme-Machine (IHM)</strong> : boutons poussoirs, claviers, écrans tactiles…</li>
+        <li><strong>Capteurs</strong> : température, luminosité, présence d'obstacle, distance, etc.</li>
+      </ul>
+
+      <div class="example">
+        Exemple : L'utilisateur appuie sur un <strong>bouton poussoir</strong> (IHM) pour commander un système.
+        Un <strong>capteur de température</strong> mesure la température ambiante afin de piloter un chauffage.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Capteurs -->
+  <section id="capteurs">
+    <div class="card">
+      <span class="tag tag-signal">Signal</span>
+      <h2>2. Capteurs et détecteurs</h2>
+
+      <h3>2.1 Détecteurs logiques (tout ou rien)</h3>
+      <p>
+        Un <strong>détecteur</strong> identifie l'état d'un phénomène de nature binaire :
+        présence/absence, ouvert/fermé…
+        Il produit un <span class="highlight">signal logique</span> qui ne peut prendre que deux états :
+      </p>
+      <ul>
+        <li><strong>0</strong> : état bas (absence, ouvert…)</li>
+        <li><strong>1</strong> : état haut (présence, fermé…)</li>
+      </ul>
+      <div class="example">
+        Exemple : Un détecteur de seuil de température produit un signal logique.
+        Si la température est en dessous du seuil réglé → sortie = 0 ; au-dessus du seuil → sortie = 1.
+      </div>
+
+      <h3>2.2 Capteurs analogiques</h3>
+      <p>
+        Un <strong>capteur analogique</strong> mesure une grandeur physique continue (température, distance,
+        vitesse, angle, etc.).
+        Il produit un <span class="highlight">signal analogique</span> pouvant prendre une infinité de valeurs
+        entre un minimum et un maximum.
+      </p>
+      <div class="example">
+        Exemple : Un capteur de température analogique fournit une tension proportionnelle à la
+        température mesurée.
+      </div>
+
+      <h3>2.3 Capteurs numériques</h3>
+      <p>
+        Un <strong>capteur numérique</strong> mesure lui aussi une grandeur physique, mais fournit un
+        <span class="highlight">signal numérique codé</span>, généralement sous forme de
+        <strong>trame binaire</strong>.
+      </p>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>🧩 Voir l'exemple de trame numérique</span>
+          <span>+</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>
+              Un capteur de température numérique envoie par exemple la trame :
+              <code>1000111010</code>. Cette suite de bits représente une température précise.
+              Pour l'interpréter, il faut connaître le <strong>codage</strong> utilisé par le capteur.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Chaîne d'acquisition -->
+  <section id="acquisition">
+    <div class="card">
+      <span class="tag tag-theme">Acquisition</span>
+      <h2>3. Chaîne d'acquisition d'un signal analogique</h2>
+      <p>
+        Les composants de traitement numérique (microcontrôleur, processeur…) manipulent des données
+        sous forme <strong>binaire</strong>. Un signal analogique doit donc être
+        <span class="highlight">converti en signal numérique</span>.
+      </p>
+
+      <h3>3.1 Étapes de la chaîne d'acquisition</h3>
+      <ul>
+        <li><strong>Amplification</strong> : adapter le niveau du signal.</li>
+        <li><strong>Filtrage</strong> : éliminer les perturbations.</li>
+        <li><strong>Conversion Analogique → Numérique (CAN)</strong> : obtenir une valeur binaire.</li>
+      </ul>
+    </div>
+
+    <!-- Amplification -->
+    <div class="card">
+      <span class="tag tag-signal">Amplification</span>
+      <h3>3.2 Amplification 🔊</h3>
+      <p>
+        L'<strong>amplification</strong> consiste à augmenter proportionnellement la valeur du signal
+        d'entrée (tension ou courant) par un coefficient appelé
+        <span class="highlight">gain</span>.
+      </p>
+      <p><strong>Formule :</strong> Valeur de sortie = Valeur d'entrée × Gain</p>
+
+      <div class="example">
+        Exemple : Un capteur analogique fournit une tension de
+        <strong>13 mV</strong> pour une température donnée.
+        Si l'amplificateur a un gain de <strong>200</strong> :
+        <br>Sortie = 13 mV × 200 = 2600 mV = <strong>2,6 V</strong>.
+      </div>
+    </div>
+
+    <!-- Filtrage -->
+    <div class="card">
+      <span class="tag tag-signal">Filtrage</span>
+      <h3>3.3 Filtrage 🎛️</h3>
+      <p>
+        Le <strong>filtrage</strong> permet d'éliminer les perturbations dues au milieu ambiant
+        (bruit de fond, parasites…). Un signal réel est souvent la somme :
+        <span class="highlight">signal utile + harmoniques + bruit</span>.
+      </p>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>📈 Représentation fréquentielle simplifiée</span>
+          <span>+</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p>
+              En fréquence, un signal peut être représenté par plusieurs « barres » :
+              la fondamentale (fréquence principale) et des harmoniques (multiples de cette fréquence).
+            </p>
+            <p>
+              Un <strong>filtre passe-bas</strong> conserve les basses fréquences (jusqu'à la
+              <strong>fréquence de coupure</strong> f<sub>c</sub>) et atténue les hautes fréquences.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAN -->
+    <div class="card">
+      <span class="tag tag-info">Numérisation</span>
+      <h3>3.4 Conversion analogique numérique (CAN)</h3>
+      <p>
+        Le <strong>Convertisseur Analogique Numérique</strong> (CAN) transforme un signal d'entrée
+        analogique en signal de sortie <strong>numérique codé sur n bits</strong>.
+      </p>
+      <ul>
+        <li><strong>Durée de conversion</strong> : rapidité du CAN.</li>
+        <li><strong>Résolution (n bits)</strong> : précision du résultat.</li>
+        <li><strong>Tension de pleine échelle V<sub>ref</sub></strong> : tension maximale mesurable.</li>
+      </ul>
+
+      <h3>Quantum et résolution</h3>
+      <p>
+        Le plus petit écart détectable s'appelle le <strong>quantum q</strong> :
+      </p>
+      <p style="text-align:center; margin:8px 0;">
+        q = V<sub>ref</sub> / 2<sup>n</sup>
+      </p>
+      <p>
+        La valeur numérique N fournie par le CAN est comprise entre 0 et 2<sup>n</sup> − 1.
+      </p>
+
+      <div class="example">
+        Exemple : CAN 3 bits → 2³ = 8 niveaux possibles.
+        La caractéristique de sortie est une courbe en « escalier » qui associe une
+        tension analogique à un code binaire (000, 001, 010, …, 111).
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Fonction Traiter -->
+  <section id="traiter">
+    <div class="card">
+      <span class="tag tag-theme">Fonction 4</span>
+      <h2>4. Fonction Traiter 🧠</h2>
+      <p>
+        Le <strong>traitement numérique</strong> est réalisé par un
+        <strong>composant programmable</strong> : microcontrôleur ou microprocesseur.
+        Il exécute un <span class="highlight">programme</span> stocké en mémoire.
+      </p>
+      <ul>
+        <li>Entrées : signaux provenant de la fonction acquérir.</li>
+        <li>Sorties : commandes vers la fonction communiquer / chaîne d'énergie.</li>
+      </ul>
+
+      <h3>4.2 Description de l'algorithme</h3>
+      <p>
+        Le fonctionnement est décrit par un <strong>algorithme</strong>, qui peut être présenté :
+      </p>
+      <ul>
+        <li>par un <strong>algorigramme</strong> (organigramme graphique) ;</li>
+        <li>par du <strong>pseudo-code</strong> (texte structuré) ;</li>
+        <li>puis traduit en <strong>langage de programmation</strong> (Python, C++, Arduino…).</li>
+      </ul>
+
+      <div class="accordion">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <span>🧾 Exemple d'algorithme : bouton / LED</span>
+          <span>+</span>
+        </div>
+        <div class="accordion-content">
+          <div class="accordion-content-inner">
+            <p><strong>Pseudo-code :</strong></p>
+<pre><code>Début
+  Lire état_bouton
+  Si état_bouton = appuyé Alors
+       Allumer LED
+  Sinon
+       Éteindre LED
+  Fin Si
+Fin
+</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>4.3 Langages de programmation</h3>
+      <p>
+        Un même algorithme peut être écrit dans différents langages.
+      </p>
+      <table>
+        <tr>
+          <th>Bloc (style Scratch)</th>
+          <th>Python</th>
+          <th>C++ / Arduino</th>
+        </tr>
+        <tr>
+          <td>SI bouton appuyé ALORS allumer LED SINON éteindre LED</td>
+          <td style="text-align:left;">
+<pre><code>if button.is_pressed():
+    led.on()
+else:
+    led.off()</code></pre>
+          </td>
+          <td style="text-align:left;">
+<pre><code>void loop() {
+  if (digitalRead(pinBtn) == HIGH)
+      digitalWrite(pinLed, HIGH);
+  else
+      digitalWrite(pinLed, LOW);
+}</code></pre>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. Communiquer / Restituer -->
+  <section id="communiquer">
+    <div class="card">
+      <span class="tag tag-theme">Fonction 5</span>
+      <h2>5. Fonction Communiquer &amp; Restituer 📡</h2>
+
+      <h3>5.1 Restitution</h3>
+      <p>
+        Certains signaux produits par le traitement sont directement exploitables par
+        les <strong>dispositifs de restitution</strong> :
+      </p>
+      <ul>
+        <li>Voyants lumineux, LED 🔴🟢</li>
+        <li>Sons, buzzer, haut-parleurs 🔊</li>
+        <li>Afficheurs numériques, LCD, écrans 🖥️</li>
+      </ul>
+
+      <h3>5.2 Communication</h3>
+      <p>
+        Un produit <strong>communicant</strong> peut échanger des données avec d'autres systèmes :
+      </p>
+      <ul>
+        <li>par liaisons <strong>filaires</strong> (Ethernet, USB, bus CAN…)</li>
+        <li>par liaisons <strong>sans fil</strong> (Wi-Fi, Bluetooth, radio…)</li>
+      </ul>
+      <p>
+        Les informations sont transmises sous forme de <strong>trames</strong> suivant un
+        <strong>protocole de communication</strong> (ensemble de règles : format, vitesse, contrôle d'erreur…).
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. Encodage de l'information -->
+  <section id="encodage">
+    <div class="card">
+      <span class="tag tag-info">Codage</span>
+      <h2>6. Encodage de l'information 🔢</h2>
+      <p>
+        Les systèmes numériques manipulent l'information sous forme
+        <strong>binaire</strong> (bits : 0 ou 1). Les humains utilisent surtout la
+        <strong>base décimale</strong> (0 à 9). Il faut donc pouvoir convertir les données
+        entre différentes bases.
+      </p>
+
+      <h3>6.1 Base binaire</h3>
+      <p>
+        En binaire, chaque chiffre vaut 0 ou 1. La valeur d'un nombre est la somme des puissances de 2.
+      </p>
+      <table>
+        <tr><th>Binaire</th><th>Décimal</th></tr>
+        <tr><td>0000</td><td>0</td></tr>
+        <tr><td>0101</td><td>5</td></tr>
+        <tr><td>1101</td><td>13</td></tr>
+      </table>
+
+      <h3>6.2 Base hexadécimale</h3>
+      <p>
+        L'<strong>hexadécimal</strong> utilise 16 symboles : 0 à 9 puis A à F.
+        C'est très utilisé en informatique car 1 chiffre hexadécimal = 4 bits.
+      </p>
+      <table>
+        <tr><th>Décimal</th><th>Hexa</th><th>Binaire (sur 8 bits)</th></tr>
+        <tr><td>15</td><td>F</td><td>0000 1111</td></tr>
+        <tr><td>255</td><td>FF</td><td>1111 1111</td></tr>
+      </table>
+
+      <h3>6.3 Encodage ASCII</h3>
+      <p>
+        Le code <strong>ASCII</strong> associe à chaque caractère (lettre, chiffre, symbole)
+        un nombre et donc un <strong>code binaire</strong>.
+      </p>
+      <div class="example">
+        Exemple : le mot <strong>I2D</strong> correspond à la suite d'octets :
+        <code>01001001 00110010 01000100</code>.
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz final -->
+  <section id="quiz">
+    <div class="card quiz-card">
+      <span class="tag tag-info">Quiz</span>
+      <h2>Quiz final – Chaîne d'information 🎓</h2>
+      <p>Réponds aux questions pour vérifier tes connaissances. Clique sur la bonne réponse.</p>
+
+      <div class="quiz-question" data-answer="b">
+        <p><strong>1.</strong> Quel type de capteur fournit un signal avec seulement deux états (0 ou 1) ?</p>
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this,'a')">a) Capteur analogique</button>
+          <button onclick="checkQuiz(this,'b')">b) Détecteur logique (tout ou rien)</button>
+          <button onclick="checkQuiz(this,'c')">c) Capteur thermique</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-question" data-answer="c">
+        <p><strong>2.</strong> Quel bloc de la chaîne d'acquisition supprime principalement le bruit et les parasites ?</p>
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this,'a')">a) Amplificateur</button>
+          <button onclick="checkQuiz(this,'b')">b) Capteur</button>
+          <button onclick="checkQuiz(this,'c')">c) Filtre</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-question" data-answer="a">
+        <p><strong>3.</strong> Le CAN transforme :</p>
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this,'a')">a) une tension analogique en code binaire</button>
+          <button onclick="checkQuiz(this,'b')">b) un code binaire en son</button>
+          <button onclick="checkQuiz(this,'c')">c) une vitesse en angle</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-question" data-answer="c">
+        <p><strong>4.</strong> Quel est le rôle d'un protocole de communication ?</p>
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this,'a')">a) Augmenter la tension du signal</button>
+          <button onclick="checkQuiz(this,'b')">b) Convertir l'analogique en numérique</button>
+          <button onclick="checkQuiz(this,'c')">c) Définir les règles d'échange des trames</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz-question" data-answer="b">
+        <p><strong>5.</strong> Un chiffre hexadécimal correspond à :</p>
+        <div class="quiz-options">
+          <button onclick="checkQuiz(this,'a')">a) 2 bits</button>
+          <button onclick="checkQuiz(this,'b')">b) 4 bits</button>
+          <button onclick="checkQuiz(this,'c')">c) 8 bits</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <button class="btn-primary" onclick="showScore()">Afficher mon score</button>
+      <div id="quiz-score" class="quiz-score"></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div>Chaîne d'information des produits – Ressource interactive pour STI2D</div>
+  <div class="signature">Dr. A. BLORFAN – 2025 / 2026</div>
+</footer>
+
+<script>
+  // Navigation douce
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      window.scrollTo({
+        top: el.offsetTop - 100,
+        behavior: "smooth"
+      });
+    }
+  }
+
+  // Accordéons
+  function toggleAccordion(headerEl) {
+    const accordion = headerEl.parentElement;
+    accordion.classList.toggle('open');
+  }
+
+  // Quiz
+  let quizResults = {};
+
+  function checkQuiz(button, choice) {
+    const questionDiv = button.closest('.quiz-question');
+    const correct = questionDiv.dataset.answer;
+    const feedback = questionDiv.querySelector('.quiz-feedback');
+
+    // mémoriser résultat
+    const qIndex = Array.from(document.querySelectorAll('.quiz-question')).indexOf(questionDiv);
+    quizResults[qIndex] = (choice === correct);
+
+    if (choice === correct) {
+      feedback.textContent = "✅ Bonne réponse !";
+      feedback.className = "quiz-feedback good";
+    } else {
+      feedback.textContent = "❌ Mauvaise réponse. Essaie encore ou passe à la suivante.";
+      feedback.className = "quiz-feedback bad";
+    }
+  }
+
+  function showScore() {
+    const total = document.querySelectorAll('.quiz-question').length;
+    let score = 0;
+    for (let i = 0; i < total; i++) {
+      if (quizResults[i]) score++;
+    }
+    const scoreEl = document.getElementById('quiz-score');
+    scoreEl.textContent = "Tu as " + score + " / " + total + " bonne(s) réponse(s).";
+  }
+</script>
+
+</body>
+</html>
